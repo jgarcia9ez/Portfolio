@@ -169,6 +169,9 @@ textarea.form-control{resize:vertical;min-height:110px}
 .btn-submit:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(255,183,77,.7)}
 .hl{font-size:17px;color:#facc15;font-weight:700}
 .p-text{font-size:16px;line-height:1.65;color:#f3f4f6;margin-bottom:12px}
+.quote-pill{background:rgba(56,189,248,.06);border-left:3px solid var(--accent-cyan);padding:12px 16px;border-radius:0 12px 12px 0;margin-bottom:12px}
+.quote-pill:last-child{margin-bottom:0}
+.quote-meta{font:700 .7rem 'JetBrains Mono',monospace;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
 
 .skills-container{display:flex;flex-direction:column;gap:28px;margin-top:8px}
 .skills-section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -437,7 +440,6 @@ textarea.form-control{resize:vertical;min-height:110px}
 <script>
 const $ = id => document.getElementById(id);
 
-/* SVG Avatar de respaldo automático si Foto_CV.png no se ha subido aún a GitHub */
 const AVATAR_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0f172a'/><stop offset='100%' stop-color='#1e293b'/></linearGradient></defs><rect width='200' height='200' fill='url(#g)'/><circle cx='100' cy='76' r='34' fill='#38bdf8' opacity='.85'/><path d='M42 178c8-36 32-52 58-52s50 16 58 52' fill='#ffb74d' opacity='.9'/></svg>`);
 
 /* AUDIO & GAMIFICATION */
@@ -708,7 +710,7 @@ window.addEventListener('pointermove', e => {
 });
 (function loopReticle() { rx += (tx - rx) * 0.22; ry += (ty - ry) * 0.22; reticle.style.left = rx + 'px'; reticle.style.top = ry + 'px'; requestAnimationFrame(loopReticle); })();
 
-/* DATA-DRIVEN CONTENT (Rutas relativas limpias ./ para GitHub Pages) */
+/* DATA-DRIVEN CONTENT */
 const SOFT_SKILLS = [
   ['Critical Thinking', 'fa-lightbulb', 'Ability to objectively analyze complex technical situations, evaluate logical connections, and solve operational problems with rational decisions.'],
   ['Hard Working', 'fa-person-digging', 'Strong dedication to completing assignments thoroughly and efficiently, consistently delivering high-quality results under demanding conditions.'],
@@ -815,11 +817,82 @@ const TOWER_DATA = [
           <article class="cv-card"><div class="cv-card-top"><div class="cv-file-icon"><i class="fa-solid fa-hourglass-half"></i></div><div><h4>Coming Soon</h4><div class="cv-format">NEW PROJECT · IN DEVELOPMENT</div></div></div><p>A new project is on the way. Click the timer to celebrate!</p><div class="project-countdown" onclick="launchFireworksBurst()"><div><strong id="project-days">30</strong><span>Days</span></div><div><strong id="project-hours">00</strong><span>Hours</span></div><div><strong id="project-minutes">00</strong><span>Minutes</span></div><div><strong id="project-seconds">00</strong><span>Seconds</span></div></div></article>
         </div>
       </section>` },
-  { id: 4, name: "7HHEP", subtitle: "Floor 5 • Ikigai & Priority Vault", icon: "fa-layer-group", accent: "#38bdf8", hex: 0x38bdf8,
+  { id: 4, name: "7HHEP", subtitle: "Floor 5 • Personal Leadership & Habits Vault", icon: "fa-layer-group", accent: "#38bdf8", hex: 0x38bdf8,
     content: `
-      <div class="info-card"><div class="card-header"><i class="fa-solid fa-bolt"></i> 1. Be Proactive — Taking Initiative in My Life</div><p class="p-text">Being proactive means <span class="hl">taking ownership of my decisions</span> and focusing my energy on what I can control instead of waiting for opportunities to appear.</p><p class="p-text">A clear example is combining my <span class="hl">SMX Systems &amp; Networks studies</span> with hands-on device repair and virtualized home labs.</p></div>
-      <div class="info-card"><div class="card-header"><i class="fa-solid fa-compass"></i> 2. Begin with the End in Mind — Mission Statement &amp; Ikigai</div><p class="p-text"><span class="hl">Personal Mission Statement:</span> "To grow every day as a disciplined, reliable, and adaptable IT Systems &amp; Networks technician—solving complex technical challenges with determination, integrity, and continuous learning."</p><div class="badge-grid" style="margin-top:14px"><div class="badge-card"><i class="fa-solid fa-heart"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What I Love</div><div style="font-weight:600;font-size:.85rem">Technology, hardware troubleshooting &amp; competitive challenges</div></div></div><div class="badge-card"><i class="fa-solid fa-microchip"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What I Am Good At</div><div style="font-weight:600;font-size:.85rem">Systems administration, device repair &amp; focused execution</div></div></div><div class="badge-card"><i class="fa-solid fa-globe"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What the World Needs</div><div style="font-weight:600;font-size:.85rem">Secure, reliable networks &amp; fast technical problem-solving</div></div></div><div class="badge-card"><i class="fa-solid fa-briefcase"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What I Can Be Paid For</div><div style="font-weight:600;font-size:.85rem">IT infrastructure support, server management &amp; tech repair</div></div></div></div></div>
-      <div class="info-card"><div class="card-header"><i class="fa-solid fa-list-check"></i> 3. First Things First — Priority Classification</div><div class="timeline-item"><div class="hl">Rocks (Top Priorities)</div><p class="p-text" style="margin-bottom:0">SMX technical exams &amp; practical labs, work discipline, health, and core commitments.</p></div><div class="timeline-item"><div class="hl">Pebbles (Secondary Goals)</div><p class="p-text" style="margin-bottom:0">Extra certifications, home-lab experiments, English, and structured competitive training.</p></div><div class="timeline-item" style="margin-bottom:0"><div class="hl">Sand (Fillers)</div><p class="p-text" style="margin-bottom:0">Unplanned social media scrolling and low-value distractions.</p></div></div>` },
+      <div class="info-card">
+        <div class="card-header"><i class="fa-solid fa-bolt"></i> 1. Be Proactive — Taking Initiative in My Life</div>
+        <p class="p-text">Being proactive means <span class="hl">taking ownership of my decisions</span> and focusing my energy on what I can control instead of waiting for opportunities to appear.</p>
+        <p class="p-text">A clear example is combining my <span class="hl">SMX Systems &amp; Networks studies</span> with hands-on device repair and virtualized home labs.</p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-header"><i class="fa-solid fa-compass"></i> 2. Begin with the End in Mind — Mission Statement &amp; Ikigai</div>
+        <p class="p-text"><span class="hl">Personal Mission Statement:</span> "To grow every day as a disciplined, reliable, and adaptable IT Systems &amp; Networks technician—solving complex technical challenges with determination, integrity, and continuous learning."</p>
+        <div class="badge-grid" style="margin-top:14px">
+          <div class="badge-card"><i class="fa-solid fa-heart"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What I Love</div><div style="font-weight:600;font-size:.85rem">Technology, hardware troubleshooting &amp; competitive challenges</div></div></div>
+          <div class="badge-card"><i class="fa-solid fa-microchip"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What I Am Good At</div><div style="font-weight:600;font-size:.85rem">Systems administration, device repair &amp; focused execution</div></div></div>
+          <div class="badge-card"><i class="fa-solid fa-globe"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What the World Needs</div><div style="font-weight:600;font-size:.85rem">Secure, reliable networks &amp; fast technical problem-solving</div></div></div>
+          <div class="badge-card"><i class="fa-solid fa-briefcase"></i><div><div style="font-size:.75rem;color:var(--text-muted)">What I Can Be Paid For</div><div style="font-weight:600;font-size:.85rem">IT infrastructure support, server management &amp; tech repair</div></div></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-header"><i class="fa-solid fa-list-check"></i> 3. First Things First — Priority Classification</div>
+        <div class="timeline-item"><div class="hl">Rocks (Top Priorities)</div><p class="p-text" style="margin-bottom:0">SMX technical exams &amp; practical labs, work discipline, health, and core commitments.</p></div>
+        <div class="timeline-item"><div class="hl">Pebbles (Secondary Goals)</div><p class="p-text" style="margin-bottom:0">Extra certifications, home-lab experiments, English, and structured competitive training.</p></div>
+        <div class="timeline-item" style="margin-bottom:0"><div class="hl">Sand (Fillers)</div><p class="p-text" style="margin-bottom:0">Unplanned social media scrolling and low-value distractions.</p></div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-header"><i class="fa-solid fa-handshake"></i> 4. Think Win-Win — Mutual Benefit in Real Life</div>
+        <p class="p-text">Thinking Win-Win means seeking solutions where <span class="hl">both sides gain real value</span> rather than competing at someone else's expense.</p>
+        <div class="timeline-item" style="margin-bottom:0">
+          <div class="hl">Mobile Device Repair &amp; Transparent Diagnostics</div>
+          <p class="p-text" style="margin-bottom:0">When repairing smartphones for clients or acquaintances, instead of pushing expensive full-module replacements, I perform careful <span class="hl">component-level diagnostics</span> and offer honest, cost-effective options. The client saves money and gets their device working reliably again, while I <span class="hl">build long-term trust, reputation, and hands-on technical experience</span>.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-header"><i class="fa-solid fa-ear-listen"></i> 5. Seek First to Understand, Then to Be Understood — Empathetic Phrases</div>
+        <p class="p-text">Genuine communication starts by listening without judging. These are <span class="hl">empathetic phrases</span> I have received and spoken that built trust, appreciation, and support:</p>
+        <div class="quote-pill">
+          <div class="quote-meta"><i class="fa-solid fa-arrow-down-left"></i> Received • Support During Technical Exams</div>
+          <p class="p-text" style="margin-bottom:0">"I know how much pressure you're putting on yourself with the SMX labs and internship—take a breath, break the problem down step by step, and count on me if you want to review the notes together."</p>
+        </div>
+        <div class="quote-pill">
+          <div class="quote-meta"><i class="fa-solid fa-arrow-down-left"></i> Received • Appreciation for Effort</div>
+          <p class="p-text" style="margin-bottom:0">"You never give up until you find what's causing the fault; having someone as reliable and dedicated as you on the team makes everything run smoother."</p>
+        </div>
+        <div class="quote-pill">
+          <div class="quote-meta"><i class="fa-solid fa-arrow-up-right"></i> Spoken by Me • Supporting a Teammate / Classmate</div>
+          <p class="p-text" style="margin-bottom:0">"I completely understand why that server configuration feels overwhelming right now—tell me which part is blocking you first, and we'll troubleshoot it together at your pace."</p>
+        </div>
+        <div class="quote-pill">
+          <div class="quote-meta"><i class="fa-solid fa-arrow-up-right"></i> Spoken by Me • Helping a Client with a Damaged Device</div>
+          <p class="p-text" style="margin-bottom:0">"I get how stressful it is to lose access to your phone and your data—let's check every option carefully first so you feel calm and confident before deciding."</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-header"><i class="fa-solid fa-people-arrows"></i> 6. Synergize — Creative Cooperation &amp; Combined Strengths</div>
+        <p class="p-text">Synergy happens when <span class="hl">different strengths combine</span> to produce results that none of the individuals could achieve alone.</p>
+        <div class="badge-grid" style="margin-top:10px">
+          <div class="badge-card">
+            <i class="fa-solid fa-server"></i>
+            <div>
+              <div style="font-size:.75rem;color:var(--text-muted)">SMX Lab &amp; Exam Teamwork</div>
+              <div style="font-weight:600;font-size:.85rem">Combining my hands-on troubleshooting in Linux/Windows Server with classmates' organized study summaries allowed us to debug complex DNS, DHCP, and RAID setups faster and raise everyone's grades.</div>
+            </div>
+          </div>
+          <div class="badge-card">
+            <i class="fa-solid fa-crosshairs"></i>
+            <div>
+              <div style="font-size:.75rem;color:var(--text-muted)">Competitive Team Coordination</div>
+              <div style="font-weight:600;font-size:.85rem">In high-level competitive VALORANT (Immortal/Premier), merging individual mechanical precision with calm in-game communication and strategic callouts turned five separate players into a cohesive unit capable of beating stronger individual opponents.</div>
+            </div>
+          </div>
+        </div>
+      </div>` },
   { id: 5, name: "Contact", subtitle: "Floor 6 • Communications & Signal Hub", icon: "fa-tower-cell", accent: "#ffb74d", hex: 0xffb74d,
     content: `
       <div class="info-card"><div class="card-header"><i class="fa-solid fa-paper-plane"></i> Send a Message</div><form class="contact-form" onsubmit="event.preventDefault();playAchievementSound();alert('Message transmitted via JAVI-OS Comms Hub!')"><div class="form-group"><label><i class="fa-solid fa-user"></i> Name</label><input type="text" class="form-control" placeholder="Your full name" required></div><div class="form-group"><label><i class="fa-solid fa-at"></i> Email</label><input type="email" class="form-control" placeholder="your@email.com" required></div><div class="form-group"><label><i class="fa-solid fa-message"></i> Message</label><textarea class="form-control" placeholder="Write your inquiry or proposal..." required></textarea></div><button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button></form></div>
